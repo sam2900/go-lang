@@ -49,6 +49,12 @@ We can declare the variables outside the function, but cannot initialise it usin
 
 // }
 
+//type conversion
+/* convert a string into []byte
+* greetings := "Hi there!"
+* fmt.Println([]byte (greetings))
+ */
+
 //Custom type
 
 func main() {
@@ -57,10 +63,22 @@ func main() {
 
 	// cards.print()
 
-	//catching multiple values from the function that returns multiple values
-	hand, remainingDeck := deal(cards, 5)
+	// //catching multiple values from the function that returns multiple values
+	// hand, remainingDeck := deal(cards, 5)
 
-	hand.print()
-	remainingDeck.print()
+	// hand.print()
+	// remainingDeck.print()
 
+	//convertion of deck type to a single string
+	// fmt.Println(cards.toString())
+
+	//save to file
+	// cards.saveToFile("my_cards")
+
+	//read from file
+	// fmt.Println(newDeckFromFile("my_cards"))
+
+	//shuffling deck
+	cards.shuffle()
+	cards.print()
 }
