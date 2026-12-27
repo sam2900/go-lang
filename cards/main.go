@@ -1,7 +1,5 @@
 package main
 
-import "fmt"
-
 // var decksize int
 
 /*
@@ -33,19 +31,34 @@ func newCard() string {
 	return "Five of Diamonds"
 }
 
-//slices and for loops
+// //slices and for loops
+
+// func main() {
+// 	//declaring a slice
+// 	cards := []string{"Ace of Spades", newCard()}
+
+// 	//appending into slice
+// 	cards = append(cards, "Six of Spades")
+
+// 	//iterating over slice
+// 	for i, card := range cards {
+// 		fmt.Println(i, card)
+// 	}
+
+// 	// fmt.Println(cards) -> prints the array
+
+// }
+
+//Custom type
 
 func main() {
-	//declaring a slice
-	cards := []string{"Ace of Spades", newCard()}
+	//declaring a slice of type deck
+	cards := deck{"Ace of Spades", newCard()}
 
 	//appending into slice
 	cards = append(cards, "Six of Spades")
 
-	//iterating over slice
-	for i, card := range cards {
-		fmt.Println(i, card)
-	}
+	cards.print()
 
 	// fmt.Println(cards) -> prints the array
 
