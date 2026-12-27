@@ -27,9 +27,9 @@ We can declare the variables outside the function, but cannot initialise it usin
 // 	fmt.Println(card)
 // }
 
-func newCard() string {
-	return "Five of Diamonds"
-}
+// func newCard() string {
+// 	return "Five of Diamonds"
+// }
 
 // //slices and for loops
 
@@ -53,13 +53,14 @@ func newCard() string {
 
 func main() {
 	//declaring a slice of type deck
-	cards := deck{"Ace of Spades", newCard()}
+	cards := newDeck()
 
-	//appending into slice
-	cards = append(cards, "Six of Spades")
+	// cards.print()
 
-	cards.print()
+	//catching multiple values from the function that returns multiple values
+	hand, remainingDeck := deal(cards, 5)
 
-	// fmt.Println(cards) -> prints the array
+	hand.print()
+	remainingDeck.print()
 
 }
