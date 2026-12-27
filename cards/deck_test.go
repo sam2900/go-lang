@@ -1,6 +1,9 @@
 package main
 
-import "testing"
+import (
+	"os"
+	"testing"
+)
 
 func TestNewDeck(t *testing.T) {
 
@@ -19,4 +22,22 @@ func TestNewDeck(t *testing.T) {
 		t.Errorf("Expected first card of Four of Clubs, but got %v", d[len(d)-1])
 	}
 
+}
+
+func TestSaveToFileAndNewDeckFromFile(t *testing.T) {
+	//clear test file if present
+	os.Remove("_decktesting")
+
+	//create a new deck and save it to file
+	deck := newDeck()
+	deck.saveToFile("_decktesting")
+
+	//load the saved deck
+	loadedDeck := newDeckFromFile("_decktesting")
+
+	if len(loadedDeck) != 16 {
+		t.Errorf("Expected a length of 16, but got %v", len(loadedDeck))
+	}
+
+	os.Remove("_decktesting")
 }
